@@ -1,0 +1,275 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+.app-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+
+.header {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  padding: 8px;
+  background: rgba(200, 200, 200, 1.0);
+  border-bottom: 3px solid rgba(51, 51, 51, 1.0);
+  flex-shrink: 0;
+  align-items: center;
+  -webkit-app-region: drag;
+  cursor: move;
+}
+
+.color-palette {
+  display: flex;
+  gap: 0px;
+  align-items: center;
+  -webkit-app-region: no-drag;
+}
+
+.drag-handle {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  cursor: move;
+}
+
+.font-size-control {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  -webkit-app-region: no-drag;
+}
+
+.font-size-input {
+  width: 40px;
+  height: 28px;
+  padding: 2px 4px;
+  border: 1px solid rgba(136, 136, 136, 1.0);
+  border-radius: 2px;
+  font-size: 12px;
+  text-align: center;
+  background: white;
+}
+
+.font-size-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.font-size-up,
+.font-size-down {
+  width: 16px;
+  height: 12px;
+  padding: 0;
+  border: 1px solid rgba(136, 136, 136, 1.0);
+  background: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+}
+
+.font-size-up:hover,
+.font-size-down:hover {
+  background: rgba(220, 220, 220, 1.0);
+}
+
+.toggle-container {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #333;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+  padding: 4px 8px;
+}
+
+.toggle-checkbox {
+  cursor: pointer;
+}
+
+.toggle-label {
+  white-space: nowrap;
+  user-select: none;
+}
+
+.close-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: rgba(255, 100, 100, 0.8);
+  border-radius: 3px;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+  transition: background 0.2s;
+}
+
+.close-button:hover {
+  background: rgba(255, 50, 50, 1.0);
+}
+
+.minimize-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: rgba(255, 210, 0, 0.8);
+  border-radius: 3px;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+  transition: background 0.2s;
+}
+
+.minimize-button:hover {
+  background: rgba(255, 185, 0, 1.0);
+}
+
+.maximize-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: rgba(0, 200, 80, 0.8);
+  border-radius: 3px;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+  transition: background 0.2s;
+}
+
+.maximize-button:hover {
+  background: rgba(0, 170, 70, 1.0);
+}
+
+.color-swatch {
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(136, 136, 136, 1.0);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.color-swatch:hover {
+  border: 1px solid rgba(51, 51, 51, 1.0);
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+}
+
+.text-editor {
+  flex: 1;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  outline: none;
+  background: transparent;
+  line-height: 1.5;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  resize: none;
+  overflow-y: auto;
+  box-sizing: border-box;
+  -webkit-app-region: no-drag;
+  pointer-events: auto;
+}
+
+.text-editor::placeholder {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.resize-border {
+  position: absolute;
+  -webkit-app-region: no-drag;
+  z-index: 999;
+  background: rgba(100, 100, 100, 0.1);
+  transition: background 0.15s;
+}
+
+.resize-border:hover {
+  background: rgba(100, 100, 100, 0.3);
+}
+
+.resize-top {
+  top: 0;
+  left: 12px;
+  right: 12px;
+  height: 10px;
+  cursor: ns-resize;
+}
+
+.resize-bottom {
+  bottom: 0;
+  left: 12px;
+  right: 12px;
+  height: 10px;
+  cursor: ns-resize;
+}
+
+.resize-left {
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 10px;
+  cursor: ew-resize;
+}
+
+.resize-right {
+  right: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 10px;
+  cursor: ew-resize;
+}
+
+.resize-corner-tl {
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  cursor: nwse-resize;
+}
+
+.resize-corner-tr {
+  top: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  cursor: nesw-resize;
+}
+
+.resize-corner-bl {
+  bottom: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  cursor: nesw-resize;
+}
+
+.resize-corner-br {
+  bottom: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  cursor: nwse-resize;
+}

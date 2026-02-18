@@ -1,0 +1,9 @@
+node_modules
+/build/
+/build-single/
+
+/copy_to_*.py
+
+
+setup*
+id=*

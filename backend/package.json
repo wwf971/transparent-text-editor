@@ -1,0 +1,23 @@
+{
+  "name": "transparent-text",
+  "productName": "Transparent Text",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "NODE_ENV=development electron .",
+    "build:win": "electron-builder --win --config electron-builder-dir-win.json && node cleanup.js",
+    "build:mac": "electron-builder --mac --config electron-builder-dir-mac.json && node cleanup.js",
+    "build:single:win": "electron-builder --win --config electron-builder-single.json && node cleanup-single.js",
+    "build:single:mac": "electron-builder --mac --config electron-builder-single.json && node cleanup-single.js",
+    "clean": "node cleanup.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "Transparent text editor",
+  "devDependencies": {
+    "electron": "^40.0.0",
+    "electron-builder": "^26.4.0"
+  }
+}
