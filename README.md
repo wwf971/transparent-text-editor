@@ -6,7 +6,7 @@ Due to Electron limitations with transparent, frameless windows, some features t
 
 - The header bar is implemented manullay at `./src/Header.jsx`, which simulates system native features such as dragging to move window, and control buttons(minimize/maximize/close)
 
-- Window drag/resize uses custom hit areas at window borders, to support resizing window by dragging window edges.
+- Window drag/resize uses custom hit areas near window borders, to support resizing window by dragging window edges.
 
 ## Dev
 
@@ -33,6 +33,8 @@ pnpm run build:mac    # mac only
 build output:
 - single executable: `build-single/`
 - multi-file executable: `build/win/`, `build/mac/`
+
+The frontend relies on [@wwf971/react-comp-misc](https://github.com/wwf971/react-comp-misc) for some general-purpose React components.
 
 ## Use Cases
 

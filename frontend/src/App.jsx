@@ -8,7 +8,10 @@ function App() {
   const [textColor, setTextColor] = useState('#000000');
   const [alwaysOnTop, setAlwaysOnTop] = useState(true);
   const [fontSize, setFontSize] = useState(18);
+  const [isCompact, setIsCompact] = useState(false);
   const resizeState = useRef({ isResizing: false, direction: null, startBounds: null, startMouse: null });
+  const lastNormalBoundsRef = useRef(null);
+  const compactDragRef = useRef({ startMouse: null, startBounds: null, moved: false });
 
   const colors = [
     '#000000', '#FFFFFF', '#FF0000', '#00FF00', '#0000FF',
@@ -41,8 +44,72 @@ function App() {
     }
   };
 
+  const handleToggleCompact = async () => {
+    if (!window.electronAPI) return;
+    const bounds = await window.electronAPI.getWindowBounds();
+    if (!isCompact) {
+      lastNormalBoundsRef.current = bounds;
+      await window.electronAPI.setResizable(false);
+      await window.electronAPI.setMinSize(40, 40);
+      await window.electronAPI.setWindowBounds({
+        x: bounds.x,
+        y: bounds.y,
+        width: 40,
+        height: 40
+      });
+      setIsCompact(true);
+    } else {
+      const current = await window.electronAPI.getWindowBounds();
+      const prev = lastNormalBoundsRef.current || current;
+      await window.electronAPI.setResizable(true);
+      await window.electronAPI.setMinSize(300, 200);
+      await window.electronAPI.setWindowBounds({
+        x: current.x,
+        y: current.y,
+        width: prev.width,
+        height: prev.height
+      });
+      setIsCompact(false);
+    }
+  };
+
+  const handleCompactButtonMouseDown = async (e) => {
+    if (!window.electronAPI) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const bounds = await window.electronAPI.getWindowBounds();
+    compactDragRef.current = {
+      startMouse: { x: e.screenX, y: e.screenY },
+      startBounds: bounds,
+      moved: false
+    };
+    const threshold = 3;
+    const handleGlobalMouseMove = (ev) => {
+      const dx = ev.screenX - compactDragRef.current.startMouse.x;
+      const dy = ev.screenY - compactDragRef.current.startMouse.y;
+      if (Math.abs(dx) > threshold || Math.abs(dy) > threshold) {
+        compactDragRef.current.moved = true;
+      }
+      window.electronAPI.setWindowBounds({
+        x: compactDragRef.current.startBounds.x + dx,
+        y: compactDragRef.current.startBounds.y + dy,
+        width: compactDragRef.current.startBounds.width,
+        height: compactDragRef.current.startBounds.height
+      });
+    };
+    const handleGlobalMouseUp = async () => {
+      document.removeEventListener('mousemove', handleGlobalMouseMove);
+      document.removeEventListener('mouseup', handleGlobalMouseUp);
+      if (!compactDragRef.current.moved) {
+        await handleToggleCompact();
+      }
+    };
+    document.addEventListener('mousemove', handleGlobalMouseMove);
+    document.addEventListener('mouseup', handleGlobalMouseUp);
+  };
+
   const handleResizeStart = async (e, direction) => {
-    if (!ENABLE_MANUAL_RESIZE || !window.electronAPI) return;
+    if (!ENABLE_MANUAL_RESIZE || isCompact || !window.electronAPI) return;
     
     e.preventDefault();
     e.stopPropagation();
@@ -97,11 +164,9 @@ function App() {
   return (
     <div 
       className="app-container" 
-      style={{ 
-        border: `${BORDER_WIDTH}px solid ${BORDER_COLOR}` 
-      }}
+      style={{}}
     >
-      {ENABLE_MANUAL_RESIZE && (
+      {ENABLE_MANUAL_RESIZE && !isCompact && (
         <>
           <div className="resize-border resize-top" onMouseDown={(e) => handleResizeStart(e, 'top')} />
           <div className="resize-border resize-right" onMouseDown={(e) => handleResizeStart(e, 'right')} />
@@ -121,10 +186,13 @@ function App() {
         onToggleAlwaysOnTop={handleToggleAlwaysOnTop}
         onMinimize={handleMinimize}
         onMaximize={handleMaximize}
+        isCompact={isCompact}
+        onCompactButtonMouseDown={handleCompactButtonMouseDown}
         onClose={handleClose}
         fontSize={fontSize}
         onFontSizeChange={setFontSize}
       />
+      {!isCompact && (
       <textarea
         className="text-editor"
         value={text}
@@ -140,6 +208,15 @@ function App() {
         autoCapitalize="off"
         autoComplete="off"
       />
+      )}
+      {!isCompact && (
+        <div
+          className="border-overlay"
+          style={{
+            border: `${BORDER_WIDTH}px solid ${BORDER_COLOR}`
+          }}
+        />
+      )}
     </div>
   );
 }

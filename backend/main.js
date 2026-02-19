@@ -120,6 +120,22 @@ function setupIpcHandlers() {
         app.quit();
     });
 
+    ipcMain.handle('set-min-size', (event, width, height) => {
+        if (mainWindow) {
+            mainWindow.setMinimumSize(width, height);
+            return true;
+        }
+        return false;
+    });
+
+    ipcMain.handle('set-resizable', (event, flag) => {
+        if (mainWindow) {
+            mainWindow.setResizable(!!flag);
+            return true;
+        }
+        return false;
+    });
+
     ipcMain.handle('minimize-window', () => {
         if (mainWindow) {
             mainWindow.minimize();

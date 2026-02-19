@@ -1,5 +1,6 @@
 import React, { useRef, useCallback, useState, useEffect } from 'react';
-import { CrossIcon } from '@wwf971/react-comp-misc';
+import { CrossIcon, PlusIcon, MinusIcon } from '@wwf971/react-comp-misc';
+import DragIcon from '@wwf971/react-comp-misc/DragIcon';
 import ColorPalette from './ColorPalette.jsx';
 
 function Header({ 
@@ -11,6 +12,8 @@ function Header({
   onClose,
   onMinimize,
   onMaximize,
+  isCompact,
+  onCompactButtonMouseDown,
   fontSize,
   onFontSizeChange
 }) {
@@ -59,68 +62,78 @@ function Header({
     }
   };
 
+  if (isCompact) {
+    return (
+      <div className="header header-compact">
+        <button
+          className="compact-toggle-button"
+          onMouseDown={onCompactButtonMouseDown}
+        >
+          <PlusIcon width={16} height={16} color="#333" strokeWidth={2} style={{ display: 'block' }} />
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className="header">
-      <div className="drag-handle">
-        <svg width="16" height="16" viewBox="0 0 16 16">
-          <circle cx="3" cy="3" r="1.5" fill="#666" />
-          <circle cx="8" cy="3" r="1.5" fill="#666" />
-          <circle cx="13" cy="3" r="1.5" fill="#666" />
-          <circle cx="3" cy="8" r="1.5" fill="#666" />
-          <circle cx="8" cy="8" r="1.5" fill="#666" />
-          <circle cx="13" cy="8" r="1.5" fill="#666" />
-          <circle cx="3" cy="13" r="1.5" fill="#666" />
-          <circle cx="8" cy="13" r="1.5" fill="#666" />
-          <circle cx="13" cy="13" r="1.5" fill="#666" />
-        </svg>
-      </div>
-      <ColorPalette 
-        colors={colors}
-        textColor={textColor}
-        onColorSelect={onColorSelect}
-      />
-      <div className="font-size-control">
-        <input 
-          type="text" 
-          className="font-size-input" 
-          value={inputValue}
-          onChange={handleFontSizeInput}
-          onBlur={handleFontSizeBlur}
-        />
-        <div className="font-size-buttons">
-          <button 
-            className="font-size-up" 
-            onMouseDown={startIncrement}
-            onMouseUp={stopChange}
-            onMouseLeave={stopChange}
-          >
-            <svg width="12" height="8" viewBox="0 0 12 8">
-              <path d="M6 0 L12 8 L0 8 Z" fill="#333"/>
-            </svg>
-          </button>
-          <button 
-            className="font-size-down" 
-            onMouseDown={startDecrement}
-            onMouseUp={stopChange}
-            onMouseLeave={stopChange}
-          >
-            <svg width="12" height="8" viewBox="0 0 12 8">
-              <path d="M6 8 L12 0 L0 0 Z" fill="#333"/>
-            </svg>
-          </button>
+      <div className="header-left">
+        <button
+          className="compact-toggle-button"
+          onMouseDown={onCompactButtonMouseDown}
+        >
+          <MinusIcon width={16} height={16} color="#333" strokeWidth={2} style={{ display: 'block' }} />
+        </button>
+        <div className="drag-handle">
+          <DragIcon size={16} color="#666" />
         </div>
-      </div>
-      <label className="toggle-container">
-        <input 
-          type="checkbox" 
-          checked={alwaysOnTop} 
-          onChange={onToggleAlwaysOnTop}
-          className="toggle-checkbox"
+        <ColorPalette 
+          colors={colors}
+          textColor={textColor}
+          onColorSelect={onColorSelect}
         />
-        <span className="toggle-label">Always on top</span>
-      </label>
-      <div style={{ flex: 1 }}></div>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: '0px' }}>
+        <div className="font-size-control">
+          <input 
+            type="text" 
+            className="font-size-input" 
+            value={inputValue}
+            onChange={handleFontSizeInput}
+            onBlur={handleFontSizeBlur}
+          />
+          <div className="font-size-buttons">
+            <button 
+              className="font-size-up" 
+              onMouseDown={startIncrement}
+              onMouseUp={stopChange}
+              onMouseLeave={stopChange}
+            >
+              <svg width="12" height="8" viewBox="0 0 12 8">
+                <path d="M6 0 L12 8 L0 8 Z" fill="#333"/>
+              </svg>
+            </button>
+            <button 
+              className="font-size-down" 
+              onMouseDown={startDecrement}
+              onMouseUp={stopChange}
+              onMouseLeave={stopChange}
+            >
+              <svg width="12" height="8" viewBox="0 0 12 8">
+                <path d="M6 8 L12 0 L0 0 Z" fill="#333"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <label className="toggle-container">
+          <input 
+            type="checkbox" 
+            checked={alwaysOnTop} 
+            onChange={onToggleAlwaysOnTop}
+            className="toggle-checkbox"
+          />
+          <span className="toggle-label">Always on top</span>
+        </label>
+      </div>
+      <div className="header-right">
         <button className="minimize-button" onClick={onMinimize} style={{ marginRight: 6 }}>
           <svg width="14" height="14" viewBox="0 0 14 14">
             <rect x="3" y="6" width="8" height="2" fill="#333"/>
